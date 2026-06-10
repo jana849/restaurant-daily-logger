@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Daily Logger</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Restaurant Daily Logger</h1>
+
+      <section class="card">
+        <h2>New Daily Entry</h2>
+        <form id="log-form">
+          <label>
+            Date
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            Sector
+            <input type="text" name="sector" placeholder="Dine-in, Takeout, Delivery..." required />
+          </label>
+          <label>
+            Sales ($)
+            <input type="number" name="sales" min="0" step="0.01" required />
+          </label>
+          <label>
+            Customers
+            <input type="number" name="customers" min="0" step="1" required />
+          </label>
+          <button type="submit">Save Entry</button>
+        </form>
+        <p id="form-message"></p>
+      </section>
+
+      <section class="card">
+        <h2>Dashboard</h2>
+        <div class="totals">
+          <div class="stat">
+            <span class="stat-label">Total Sales</span>
+            <span class="stat-value" id="total-sales">$0.00</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Total Customers</span>
+            <span class="stat-value" id="total-customers">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Entries Logged</span>
+            <span class="stat-value" id="total-entries">0</span>
+          </div>
+        </div>
+        <canvas id="sales-chart"></canvas>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
